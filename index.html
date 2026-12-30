@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PixelGallery</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="#home">PixelGallery</a>
+  <button id="menuBtn" class="btn menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" class="nav" aria-label="Main"><a href="#home">Home</a><a href="#gallery">Gallery</a><a href="#about">About</a></nav>
+  <button id="themeBtn" class="btn">Light theme</button>
+</header>
+<main>
+  <section id="home" class="hero">
+    <div>
+      <h1>Explore the World Through Images</h1>
+      <p>Mountains, cities, faces and meals: browse, search and save the photographs you like.</p>
+      <a class="btn primary" href="#gallery">Explore Gallery</a>
+    </div>
+    <div id="heroArt" class="hero-art" aria-hidden="true"></div>
+  </section>
+  <section id="gallery" class="section">
+    <h2>Our Collection</h2>
+    <p>Choose a category or search by title, category or description.</p>
+    <div class="search">
+      <input id="search" type="search" placeholder="Search images" aria-label="Search images">
+      <button id="clearBtn" class="btn">Clear</button>
+    </div>
+    <div id="filters" class="filters" role="group" aria-label="Filter by category"></div>
+    <p id="count" role="status"></p>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden></p>
+  </section>
+  <section id="about" class="section">
+    <h2>About</h2>
+    <p>PixelGallery is a small photography showcase built with HTML, CSS and JavaScript.</p>
+  </section>
+</main>
+<footer class="footer">
+  <strong class="brand">PixelGallery</strong>
+  <nav aria-label="Footer"><a href="#home">Home</a> <a href="#gallery">Gallery</a> <a href="#about">About</a></nav>
+  <p aria-hidden="true">Instagram, Pinterest, Flickr</p>
+  <p>&copy; <span id="year"></span> PixelGallery</p>
+</footer>
+<dialog id="lightbox" class="lightbox" aria-labelledby="lbTitle">
+  <div class="lb-box">
+    <button id="closeBtn" class="btn lb-close" aria-label="Close">✕</button>
+    <img id="lbImg" src="data:," alt="">
+    <div class="lb-bar">
+      <button id="prevBtn" class="btn" aria-label="Previous image">‹</button>
+      <div aria-live="polite"><h3 id="lbTitle"></h3><p id="lbDesc"></p><small id="lbMeta"></small></div>
+      <button id="nextBtn" class="btn" aria-label="Next image">›</button>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>
